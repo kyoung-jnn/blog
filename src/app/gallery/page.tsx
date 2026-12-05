@@ -28,8 +28,6 @@ async function GalleryPage() {
       '@type': 'ImageObject',
       contentUrl: img.src,
       name: img.alt,
-      ...(img.width && { width: img.width }),
-      ...(img.height && { height: img.height }),
     })),
   };
 
@@ -41,18 +39,9 @@ async function GalleryPage() {
       />
       {items.map((item) => {
         if (item.type === 'image') {
-          return (
-            <GalleryPhoto
-              key={item.src}
-              src={item.src}
-              alt={item.alt}
-              blurDataURL={item.blurDataURL}
-              width={item.width}
-              height={item.height}
-            />
-          );
+          return <GalleryPhoto key={item.id} src={item.src} alt={item.alt} />;
         }
-        return <GalleryVideo key={item.src} src={item.src} alt={item.alt} />;
+        return <GalleryVideo key={item.id} src={item.src} poster={item.poster} alt={item.alt} />;
       })}
     </>
   );
